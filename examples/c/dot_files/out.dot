@@ -1,0 +1,43 @@
+digraph "DOT graph for eBPF program" {
+subgraph "cluster_0" {
+	style="dashed";
+	color="black";
+	label="func_0 ()";
+	fn_0_bb_0 [shape=Mdiamond,style=filled,label="ENTRY"];
+
+	fn_0_bb_2 [shape=record,style=filled,label="{\
+; int do_unlinkat(struct pt_regs * ctx):\l\
+; int\ BPF_KPROBE(do_unlinkat,\ int\ dfd,\ struct\ filename\ *name)\l\
+0: (79) r6 = *(u64 *)(r1 +104)\l\
+| ; pid\ =\ bpf_get_current_pid_tgid()\ \>\>\ 32;\l\
+1: (85) call bpf_get_current_pid_tgid#285440\l\
+| 2: (bf) r7 = r0\l\
+| 3: (b7) r1 = 0\l\
+| 4: (0f) r6 += r1\l\
+| 5: (bf) r1 = r10\l\
+| 6: (07) r1 += -8\l\
+| ; filename\ =\ BPF_CORE_READ(name,\ name);\l\
+7: (b7) r2 = 8\l\
+| 8: (bf) r3 = r6\l\
+| 9: (85) call bpf_probe_read_kernel#-110336\l\
+| ; filename\ =\ BPF_CORE_READ(name,\ name);\l\
+10: (79) r4 = *(u64 *)(r10 -8)\l\
+| ; pid\ =\ bpf_get_current_pid_tgid()\ \>\>\ 32;\l\
+11: (77) r7 \>\>= 32\l\
+| ; bpf_printk(\"KPROBE\ ENTRY\ pid\ =\ %d,\ filename\ =\ %s\\n\",\ pid,\ filename);\l\
+12: (18) r1 = map[id:23][0]+0\l\
+| 14: (b7) r2 = 38\l\
+| 15: (bf) r3 = r7\l\
+| 16: (85) call bpf_trace_printk#-101616\l\
+| ; int\ BPF_KPROBE(do_unlinkat,\ int\ dfd,\ struct\ filename\ *name)\l\
+17: (b7) r0 = 0\l\
+| 18: (95) exit\l\
+}"];
+
+	fn_0_bb_1 [shape=Mdiamond,style=filled,label="EXIT"];
+
+	fn_0_bb_0:s -> fn_0_bb_2:n [style="solid,bold", color=black, weight=10, constraint=true];
+	fn_0_bb_2:s -> fn_0_bb_1:n [style="solid,bold", color=black, weight=10, constraint=true];
+	fn_0_bb_0:s -> fn_0_bb_1:n [style="invis", constraint=true];
+}
+}
